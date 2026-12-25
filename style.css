@@ -363,6 +363,14 @@ input[type="number"] {
             }
         }
     }
+
+    .disclaimer {
+        margin-top: 1.5rem;
+        max-width: 420px;
+        text-align: left;
+        font-size: 12px;
+        color: black;
+    }
 }
 
 #script-filter-selection-div {
