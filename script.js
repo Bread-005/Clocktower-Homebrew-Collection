@@ -35,7 +35,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     if (!localStorage.getItem("login-page") || !loginStorage.name || !loginStorage.token) {
-        window.location = "https://bread-005.github.io/login-page/index.html";
+        if (location.hostname === "localhost") {
+            window.location = "http://localhost:63342/login-page/index.html";
+        } else {
+            window.location = "https://bread-005.github.io/login-page/index.html";
+        }
         return;
     }
 
@@ -107,7 +111,11 @@ document.addEventListener("DOMContentLoaded", async function () {
             body: JSON.stringify({token: loginStorage.token})
         }).then(res => res.json());
         if (!session.isValid) {
-            window.location = "https://bread-005.github.io/login-page/index.html";
+            if (location.hostname === "localhost") {
+                window.location = "http://localhost:63342/login-page/index.html";
+            } else {
+                window.location = "https://bread-005.github.io/login-page/index.html";
+            }
             return;
         }
 
@@ -716,7 +724,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
     loginButton.addEventListener("click", () => {
-        window.location = "https://bread-005.github.io/login-page/index.html";
+        if (location.hostname === "localhost") {
+            window.location = "http://localhost:63342/login-page/index.html";
+        } else {
+            window.location = "https://bread-005.github.io/login-page/index.html";
+        }
     });
 
     function adjustLocalStorage() {
